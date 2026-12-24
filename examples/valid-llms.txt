@@ -1,0 +1,14 @@
+# MGH.CO
+
+> MGH.CO builds fast custom websites and provides technical SEO, Core Web Vitals optimization, and AI-search (GEO/AEO) services.
+
+Use these curated pages to understand services, technical guides, and diagnostic resources offered by MGH.CO.
+
+## Core Resources
+
+- [Home](https://mghdotco.ir): Overview of custom web development, technical SEO, and GEO/AEO services.
+- [Free Audit](https://mghdotco.ir/audit/): Request a technical SEO, speed, and AI-visibility audit.
+
+## Optional
+
+- [GitHub Organization](https://github.com/mghdotco): Open-source utilities for web performance, technical SEO, and developer workflows.

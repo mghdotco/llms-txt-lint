@@ -1,0 +1,17 @@
+> Summary appearing before the H1 heading.
+
+# Example Site
+
+# Duplicate H1
+
+## Getting Started
+
+- Plain text bullet without a link
+- [Relative guide](/docs/guide.md): Uses a relative URL
+- [Duplicate](https://example.com/guide): First entry
+- [Duplicate again](https://example.com/guide): Duplicate URL
+- [Unsafe](javascript:alert(1)): Disallowed scheme
+
+### Deep Subheading
+
+<div>Inline HTML tag</div>

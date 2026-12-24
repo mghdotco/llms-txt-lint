@@ -1,0 +1,56 @@
+{
+  "name": "llms-txt-lint",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and Node.js linter for llms.txt and llms-full.txt AI-search (GEO/AEO) discovery files.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "llms-txt-lint": "./bin/llms-txt-lint.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "lint:examples": "node ./bin/llms-txt-lint.js ./examples/valid-llms.txt",
+    "check": "node --test && node ./bin/llms-txt-lint.js ./examples/valid-llms.txt"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "keywords": [
+    "llms-txt",
+    "llms-full-txt",
+    "geo",
+    "aeo",
+    "seo",
+    "ai-search",
+    "linter",
+    "validator",
+    "markdown",
+    "cli"
+  ],
+  "author": {
+    "name": "MGH.CO",
+    "url": "https://mghdotco.ir"
+  },
+  "homepage": "https://mghdotco.ir",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mghdotco/llms-txt-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mghdotco/llms-txt-lint/issues"
+  },
+  "license": "MIT"
+}
