@@ -1,0 +1,14 @@
+name: Rule or feature request
+description: Suggest a new llms.txt lint rule or CLI option.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe the proposed rule or option
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Reference (llmstxt.org spec or real-world use case)

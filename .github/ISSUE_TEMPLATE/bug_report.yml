@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a parser bug, crash, or false-positive lint diagnostic.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal llms.txt sample
+      description: Paste the smallest Markdown snippet that reproduces the issue.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs actual output
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      placeholder: v22.x
