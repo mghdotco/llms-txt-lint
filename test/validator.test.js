@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkLinks, detectMode, lintLlmsTxt } from '../src/validator.js';
+import { formatResults } from '../src/formatter.js';
 
 const VALID_SAMPLE = `# Acme Docs
 
@@ -136,4 +137,16 @@ test('checkLinks performs HEAD->GET fallback and reports broken links', async ()
     calls.some((c) => c.url === 'https://fallback.example/page' && c.method === 'GET'),
     '405 on HEAD should fall back to GET'
   );
+});
+
+test('emits estimatedTokens, flags scheme-relative URLs, and formats SARIF v2.1.0', async () => {
+  const sample = `# Site\n\n> Comprehensive docs for developers and AI search systems.\n\n## Docs\n\n- [CDN](//cdn.example/guide): Protocol-relative link\n`;
+  const result = await lintLlmsTxt(sample, { source: 'llms.txt' });
+  assert.ok(result.stats.estimatedTokens > 0);
+  assert.ok(result.diagnostics.some((d) => d.rule === 'prefer-https'));
+
+  const sarif = JSON.parse(formatResults([result], 'sarif'));
+  assert.equal(sarif.version, '2.1.0');
+  assert.equal(sarif.runs[0].tool.driver.name, 'llms-txt-lint');
+  assert.ok(sarif.runs[0].results.some((r) => r.ruleId === 'prefer-https'));
 });

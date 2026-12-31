@@ -20,6 +20,7 @@ export interface ParsedLink {
 
 export interface LintStats {
   byteSize: number;
+  estimatedTokens: number;
   lineCount: number;
   sectionCount: number;
   linkCount: number;
@@ -100,8 +101,9 @@ export function lintLlmsTxt(content: string, options?: LintOptions): Promise<Lin
 
 export function formatText(results: LintResult[], options?: { color?: boolean }): string;
 export function formatGitHub(results: LintResult[]): string;
+export function formatSarif(results: LintResult[]): string;
 export function formatResults(
   results: LintResult[],
-  format?: 'text' | 'json' | 'github',
+  format?: 'text' | 'json' | 'github' | 'sarif',
   options?: { color?: boolean }
 ): string;

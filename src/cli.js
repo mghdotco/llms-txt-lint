@@ -13,7 +13,7 @@ Usage:
   llms-txt-lint [options] <file | url | ->...
 
 Options:
-  --format <text|json|github>  Output format (default: text)
+  --format <text|json|github|sarif>  Output format (default: text)
   --mode <index|full>          Override auto-detected document mode
   --strict                     Fail (exit code 1) on warnings as well as errors
   --allow-relative             Do not warn about relative URLs
@@ -82,8 +82,8 @@ export function parseArgs(argv) {
       options.color = false;
     } else if (arg === '--format' || arg.startsWith('--format=')) {
       const value = arg.includes('=') ? arg.slice('--format='.length) : argv[++i];
-      if (!['text', 'json', 'github'].includes(value)) {
-        throw new Error(`Invalid --format "${value}". Expected text, json, or github.`);
+      if (!['text', 'json', 'github', 'sarif'].includes(value)) {
+        throw new Error(`Invalid --format "${value}". Expected text, json, github, or sarif.`);
       }
       options.format = value;
     } else if (arg === '--mode' || arg.startsWith('--mode=')) {

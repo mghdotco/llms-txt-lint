@@ -311,7 +311,9 @@ export function runStaticRules(doc, options = {}) {
       seenUrls.set(dedupeKey, link.line);
     }
 
-    if (urlStatus.parsed && urlStatus.parsed.protocol === 'http:') {
+    if (link.url.trim().startsWith('//')) {
+      push('prefer-https', 'info', `Prefer explicit https:// instead of scheme-relative URL "${link.url}".`, link.line);
+    } else if (urlStatus.parsed && urlStatus.parsed.protocol === 'http:') {
       push('prefer-https', 'info', `Prefer https:// instead of http:// for "${link.url}".`, link.line);
     }
 
