@@ -66,10 +66,63 @@ export function formatGitHub(results) {
 }
 
 /**
+ * Format lint results as SARIF v2.1.0 JSON for GitHub Code Scanning.
+ *
+ * @param {Array<Awaited<ReturnType<import('./validator.js').lintLlmsTxt>>>} results
+ * @returns {string}
+ */
+export function formatSarif(results) {
+  const ruleIds = new Set();
+  const sarifResults = [];
+
+  for (const res of results) {
+    for (const d of res.diagnostics) {
+      ruleIds.add(d.rule);
+      const level = d.severity === 'error' ? 'error' : d.severity === 'warning' ? 'warning' : 'note';
+      sarifResults.push({
+        ruleId: d.rule,
+        level,
+        message: { text: d.message },
+        locations: [
+          {
+            physicalLocation: {
+              artifactLocation: { uri: res.source },
+              region: { startLine: d.line },
+            },
+          },
+        ],
+      });
+    }
+  }
+
+  const payload = {
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    version: '2.1.0',
+    runs: [
+      {
+        tool: {
+          driver: {
+            name: 'llms-txt-lint',
+            informationUri: 'https://github.com/mghdotco/llms-txt-lint',
+            rules: [...ruleIds].sort().map((id) => ({
+              id,
+              shortDescription: { text: id },
+            })),
+          },
+        },
+        results: sarifResults,
+      },
+    ],
+  };
+
+  return JSON.stringify(payload, null, 2);
+}
+
+/**
  * Format lint results in the requested output mode.
  *
  * @param {Array<Awaited<ReturnType<import('./validator.js').lintLlmsTxt>>>} results
- * @param {'text' | 'json' | 'github'} format
+ * @param {'text' | 'json' | 'github' | 'sarif'} format
  * @param {{ color?: boolean }} [options]
  * @returns {string}
  */
@@ -79,6 +132,9 @@ export function formatResults(results, format = 'text', options = {}) {
   }
   if (format === 'github') {
     return formatGitHub(results);
+  }
+  if (format === 'sarif') {
+    return formatSarif(results);
   }
   return formatText(results, options);
 }

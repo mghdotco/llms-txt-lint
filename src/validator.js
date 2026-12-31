@@ -142,6 +142,7 @@ export async function lintLlmsTxt(content, options = {}) {
     valid,
     stats: {
       byteSize: doc.byteSize,
+      estimatedTokens: Math.ceil(doc.byteSize / 4),
       lineCount: doc.lineCount,
       sectionCount: doc.sections.length,
       linkCount: doc.links.length,
